@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vive Familia · prueba de instalación</title>
+<meta name="description" content="Prueba de instalación de la app de Vive Familia en la Empresa.">
+<meta name="theme-color" content="#0B1E73">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vive Familia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1E73; --blue:#0188C8; --cyan:#00A0D1; --green:#70B234;
+  --green-50:#EFF7E7; --blue-50:#E8F4FB; --cyan-50:#E5F6FB;
+  --ink:#1B2440; --ink-2:#4A5574; --ink-3:#7C86A2; --line:#E3E9F2;
+  --bg:#F4F8FB; --card:#FFFFFF; --warn:#C77700; --warn-50:#FFF5E5; --bad:#C0392B; --bad-50:#FDECEA;
+  --r:18px;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+body{min-height:100vh;min-height:100dvh}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:480px;margin:0 auto;padding:calc(16px + var(--st)) 18px calc(24px + var(--sb))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.muted{color:var(--ink-2)} .small{font-size:14px} .tiny{font-size:12.5px;color:var(--ink-3)}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px;color:var(--navy);font-weight:900}
+h2{font-size:18px;margin:0 0 8px;color:var(--navy);font-weight:800}
+h3{font-size:15.5px;margin:0 0 4px;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:800;font-size:16px;background:var(--navy);color:#fff;margin-top:10px}
+.btn.sec{background:var(--blue-50);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--blue);padding:10px}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.5}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--blue-50);color:var(--blue)}
+.pill.g{background:var(--green-50);color:#4C8A1C} .pill.w{background:var(--warn-50);color:var(--warn)}
+input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.logo{display:block;width:88px;height:auto;margin:6px auto 4px}
+.center{text-align:center}
+.steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ico{display:inline-flex;vertical-align:-5px;width:22px;height:22px;color:var(--blue)}
+.alert{border-radius:var(--r);padding:14px 16px;margin:12px 0;background:var(--warn-50);border:1px solid #F3D9A8}
+.alert.bad{background:var(--bad-50);border-color:#F2C1BB}
+.alert.ok{background:var(--green-50);border-color:#CDE5B4}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+/* App instalada */
+.appbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(12px + var(--st)) 18px 14px}
+.appbar .row{display:flex;align-items:center;gap:12px;max-width:480px;margin:0 auto}
+.appbar img{width:40px;height:40px;border-radius:12px;background:#fff;padding:3px}
+.appbar b{display:block;font-size:17px} .appbar span{font-size:13px;opacity:.85}
+.banner{background:var(--warn-50);color:var(--warn);font-size:13px;font-weight:800;text-align:center;padding:8px 12px}
+.view{max-width:480px;margin:0 auto;padding:6px 18px calc(96px + var(--sb))}
+.tabnav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sb));display:flex;justify-content:space-around}
+.tabnav button{flex:1;background:none;border:0;color:var(--ink-3);font-size:11.5px;font-weight:800;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabnav button svg{width:24px;height:24px}
+.tabnav button.on{color:var(--navy)}
+.reto{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:0}
+.reto h2{color:#fff} .reto .pill{background:rgba(255,255,255,.18);color:#fff}
+.reto .btn{background:#fff;color:var(--navy)}
+.reto .btn.ghost{background:transparent;color:#fff}
+.opts{display:flex;gap:8px;margin-top:10px}
+.opts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;font-weight:800;color:var(--ink-2)}
+.opts button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
+.list button,.list .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 16px;color:var(--ink)}
+.list > :first-child{border-top:0}
+.list .dot{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.list .tx{flex:1;min-width:0} .list .tx b{display:block} .list .tx span{font-size:13.5px;color:var(--ink-2)}
+.chev{color:var(--ink-3);font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.grid div{aspect-ratio:1;border-radius:12px;background:var(--blue-50);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;font-weight:700;overflow:hidden;text-align:center;padding:4px}
+.grid img{width:100%;height:100%;object-fit:cover}
+/* Diagnóstico */
+.chk{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0}
+.chk i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--ink-3)}
+.chk i.ok{background:var(--green)} .chk i.w{background:var(--warn)} .chk i.bad{background:var(--bad)}
+.chk b{display:block;font-size:14.5px} .chk span{font-size:13.5px;color:var(--ink-2)}
+.scale{display:flex;gap:6px;margin-top:8px}
+.scale button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font-weight:900;color:var(--ink-2)}
+.scale button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--ink-2)}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#qr{display:flex;justify-content:center;margin:10px 0}
+.foot{text-align:center;font-size:12px;color:var(--ink-3);margin:18px 0 4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Prueba de instalación · Vive Familia en la Empresa
+   Una sola página: si se abre en el navegador muestra cómo instalarla;
+   si se abre instalada, muestra la pantalla de inicio y el menú.
+   Todo lo que mide queda en este celular y solo sale si la persona
+   envía su resultado por WhatsApp o lo copia.
+   ============================================================ */
+const KEY = 'vf_prueba_v1';
+const URL_PRUEBA = location.origin + location.pathname.replace(/index\.html$/, '');
+const ua = navigator.userAgent;
+
+const env = (() => {
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  const mobile = iOS || android || /Mobi/i.test(ua);
+  let inApp = '';
+  if (/Instagram/i.test(ua)) inApp = 'Instagram';
+  else if (/FBAN|FBAV|FB_IAB/i.test(ua)) inApp = 'Facebook';
+  else if (/WhatsApp/i.test(ua)) inApp = 'WhatsApp';
+  else if (/TikTok|musical_ly|BytedanceWebview/i.test(ua)) inApp = 'TikTok';
+  else if (/LinkedInApp/i.test(ua)) inApp = 'LinkedIn';
+  else if (/GSA\//.test(ua)) inApp = 'app de Google';
+  else if (android && /; wv\)/.test(ua)) inApp = 'otra app';
+  else if (iOS && !/Safari\//.test(ua)) inApp = 'otra app';
+  let browser = 'Navegador';
+  if (/SamsungBrowser/i.test(ua)) browser = 'Samsung Internet';
+  else if (/EdgiOS|EdgA|Edg\//.test(ua)) browser = 'Edge';
+  else if (/CriOS/.test(ua)) browser = 'Chrome';
+  else if (/FxiOS|Firefox/.test(ua)) browser = 'Firefox';
+  else if (/OPR|OPiOS|Opera/.test(ua)) browser = 'Opera';
+  else if (/MiuiBrowser|XiaoMi/i.test(ua)) browser = 'Navegador Xiaomi';
+  else if (/Chrome\//.test(ua)) browser = 'Chrome';
+  else if (iOS && /Safari\//.test(ua)) browser = 'Safari';
+  const osv = (ua.match(/OS (\d+)[_.](\d+)/) || [])[1] ? 'iOS ' + ua.match(/OS (\d+)[_.](\d+)/).slice(1).join('.') : '';
+  const safv = (ua.match(/Version\/([\d.]+)/) || [])[1] || '';
+  const andv = (ua.match(/Android ([\d.]+)/) || [])[1] || '';
+  const model = android ? ((ua.match(/Android [\d.]+; ([^;)]+)/) || [])[1] || '') : '';
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  return {
+    iOS, android, mobile, inApp, browser, standalone,
+    os: iOS ? (osv || 'iOS') + (safv ? ' · Safari ' + safv : '') : android ? 'Android ' + andv + (model ? ' · ' + model : '') : (navigator.platform || 'Escritorio')
+  };
+})();
+
+/* ---------- Registro local ---------- */
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const S = load();
+const now = () => Date.now();
+function ev(e, extra) { S.eventos = (S.eventos || []).slice(-40); S.eventos.push({ t: now(), e, ...(extra || {}) }); save(); }
+
+const nuevoContexto = !S.creado;
+if (!S.creado) { S.creado = now(); S.contextoInicial = env.standalone ? 'app' : 'navegador'; }
+if (env.standalone) {
+  S.aperturasApp = (S.aperturasApp || 0) + 1;
+  if (!S.primeraAperturaApp) S.primeraAperturaApp = now();
+  // Si este almacenamiento nació dentro de la app, no hay datos del navegador: en iPhone es lo normal.
+  if (S.contextoInicial === 'app' && S.aperturasApp === 1) S.datosNoPasaron = true;
+} else {
+  S.visitasNavegador = (S.visitasNavegador || 0) + 1;
+  if (!S.primeraVisita) S.primeraVisita = now();
+}
+save();
+
+/* ---------- Instalación en Android (aviso propio del navegador) ---------- */
+let promptInstalacion = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); promptInstalacion = e; S.ofrecioBoton = true; save();
+  if (vista === 'instalar') render();
+});
+window.addEventListener('appinstalled', () => {
+  S.instaladaEn = now(); ev('instalada'); save();
+  if (vista === 'instalar') { toast('¡Instalada! Búscala en tu pantalla de inicio.'); render(); }
+});
+
+/* ---------- Service worker ---------- */
+let swOk = false;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(() => { swOk = true; }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', (m) => {
+    if (m.data && m.data.tipo === 'notificacion-abierta') { S.notifAbierta = now(); save(); toast('Abriste la app desde la notificación.'); }
+  });
+}
+if (new URLSearchParams(location.search).get('origen') === 'notificacion') { S.notifAbierta = now(); save(); }
+
+/* ---------- Íconos ---------- */
+const I = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>',
+  add: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  hdots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+  photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+};
+const ic = (k) => `<span class="ico">${I[k]}</span>`;
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- Estado de pantalla ---------- */
+let vista = env.standalone ? 'app' : (S.verSinInstalar ? 'app' : 'instalar');
+let tab = 'inicio';
+const root = document.getElementById('root');
+
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+
+function render() {
+  root.innerHTML = vista === 'instalar' ? vInstalar() : vista === 'diag' ? vDiag() : vApp();
+  window.scrollTo(0, 0);
+  if (vista === 'instalar' && !env.mobile) pintarQR();
+  if (vista === 'diag') revisar();
+}
+
+/* ============ 1. Pantalla de instalación (navegador) ============ */
+function pasosPlataforma() {
+  if (env.inApp) {
+    return `<div class="alert bad"><h3>Estás dentro de ${esc(env.inApp)}</h3>
+      <div class="small">Desde aquí no se puede instalar. Hay que abrir el enlace en ${env.iOS ? 'Safari' : 'Chrome'}.</div></div>
+      <div class="card"><h2>Ábrela en ${env.iOS ? 'Safari' : 'Chrome'}</h2><ol class="steps">
+      ${env.iOS
+        ? `<li>Toca el botón ${ic('share')} o los tres puntos ${ic('hdots')} de esta pantalla.</li><li>Elige <b>Abrir en Safari</b> (o <b>Abrir en el navegador</b>).</li><li>Si no aparece, copia el enlace y pégalo en Safari.</li>`
+        : `<li>Toca los tres puntos ${ic('dots')} arriba a la derecha.</li><li>Elige <b>Abrir en Chrome</b> (o <b>Abrir en el navegador</b>).</li><li>Si no aparece, copia el enlace y pégalo en Chrome.</li>`}
+      </ol><button class="btn sec" onclick="copiarEnlace()">Copiar enlace</button></div>`;
+  }
+  if (env.android) {
+    if (promptInstalacion) {
+      return `<div class="card"><h2>Instálala con un toque</h2><div class="muted small">Tu celular permite instalarla directamente.</div>
+        <button class="btn green" onclick="instalarAndroid()">${ic('add')} Instalar la app</button></div>`;
+    }
+    const samsung = env.browser === 'Samsung Internet';
+    return `<div class="card"><h2>Instálala desde el menú</h2><ol class="steps">
+      ${samsung
+        ? `<li>Toca el menú ${ic('more')} abajo a la derecha.</li><li>Toca <b>Agregar página a</b> y luego <b>Pantalla de inicio</b>.</li><li>Confirma con <b>Agregar</b>.</li>`
+        : `<li>Toca los tres puntos ${ic('dots')} arriba a la derecha.</li><li>Toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li>`}
+      <li>Busca el ícono de <b>Vive Familia</b> en tu pantalla y ábrela desde ahí.</li></ol>
+      <div class="tiny" style="margin-top:8px">${env.browser === 'Chrome' ? 'Si en unos segundos aparece un botón verde aquí arriba, también puedes usarlo.' : 'Si no encuentras la opción, abre este enlace en Chrome.'}</div></div>`;
+  }
+  if (env.iOS) {
+    const noSafari = env.browser !== 'Safari';
+    return `<div class="card"><h2>Instálala en tu iPhone</h2><ol class="steps">
+      <li>Toca el botón <b>Compartir</b> ${ic('share')}. Según tu iPhone, está en la barra de abajo, arriba, o dentro de los tres puntos ${ic('hdots')}.</li>
+      <li>Desliza hacia abajo y toca <b>Agregar a inicio</b> ${ic('add')}.</li>
+      <li>Si aparece <b>Abrir como app web</b>, déjalo activado. Toca <b>Agregar</b>.</li>
+      <li>Busca el ícono de <b>Vive Familia</b> en tu pantalla y ábrela desde ahí, no desde ${esc(env.browser)}.</li></ol>
+      ${noSafari ? `<div class="tiny" style="margin-top:8px">Estás en ${esc(env.browser)}. Si no ves <b>Agregar a inicio</b>, abre el enlace en Safari.</div>` : ''}</div>`;
+  }
+  return `<div class="card"><h2>Esta prueba es para el celular</h2><div class="muted small">Escanea el código con la cámara del celular o envíate el enlace.</div>
+    <div id="qr"></div><div class="center small"><b>${esc(URL_PRUEBA)}</b></div>
+    <button class="btn sec" onclick="copiarEnlace()">Copiar enlace</button></div>`;
+}
+
+function vInstalar() {
+  return `<div class="wrap">
+    <img class="logo" src="icons/logo.png" alt="Vive Familia Fundación">
+    <h1 class="center">Prueba de instalación</h1>
+    <p class="center muted">Queremos ver qué tan fácil es instalar la app de <b>Vive Familia en la Empresa</b>. Son 2 minutos y nos ayudas mucho.</p>
+    <div class="card"><h3>¿Cómo te llamas?</h3>
+      <div class="tiny" style="margin-bottom:8px">Lo usamos para saber si la app instalada recuerda lo que escribes aquí.</div>
+      <input type="text" id="nombre" autocomplete="given-name" placeholder="Tu nombre" value="${esc(S.nombre || '')}" oninput="S.nombre=this.value.trim();save()"></div>
+    ${pasosPlataforma()}
+    ${S.instaladaEn ? `<div class="alert ok"><b>Ya quedó instalada.</b> <span class="small">Ciérrala aquí y ábrela desde el ícono de tu pantalla de inicio.</span></div>` : ''}
+    <button class="btn ghost" onclick="verSinInstalar()">Ver la app sin instalar</button>
+    <button class="btn ghost" onclick="irDiag()">Ver diagnóstico de este celular</button>
+    <div class="foot">Esto es una prueba, no la app final. Nada de lo que escribas sale de tu celular salvo que envíes tu resultado.<br>Desarrollado por Campiño Tech</div>
+  </div>`;
+}
+
+function instalarAndroid() {
+  if (!promptInstalacion) return;
+  ev('toco-instalar');
+  promptInstalacion.prompt();
+  promptInstalacion.userChoice.then((r) => {
+    S.respuestaBoton = r.outcome === 'accepted' ? 'aceptó' : 'canceló'; ev('respuesta-boton', { r: r.outcome }); save();
+    promptInstalacion = null; render();
+  });
+}
+function verSinInstalar() { S.verSinInstalar = true; save(); ev('ver-sin-instalar'); vista = 'app'; render(); }
+function volverInstalar() { S.verSinInstalar = false; save(); vista = 'instalar'; render(); }
+function irDiag() { vista = 'diag'; render(); }
+function salirDiag() { vista = env.standalone || S.verSinInstalar ? 'app' : 'instalar'; render(); }
+function copiarEnlace() { copiar(URL_PRUEBA, 'Enlace copiado'); }
+function copiar(t, msg) {
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(msg)).catch(() => { prompt('Copia este texto:', t); });
+}
+function pintarQR() {
+  const el = document.getElementById('qr'); if (!el) return;
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  s.onload = () => { el.innerHTML = ''; new QRCode(el, { text: URL_PRUEBA, width: 180, height: 180, colorDark: '#0B1E73' }); };
+  document.head.appendChild(s);
+}
+
+/* ============ 2. La app (instalada o vista previa) ============ */
+const tabs = [['inicio', 'Inicio', 'home'], ['retos', 'Retos', 'star'], ['biblioteca', 'Biblioteca', 'book'], ['album', 'Álbum', 'photo'], ['mas', 'Más', 'more']];
+
+function vApp() {
+  const nombre = S.nombre ? S.nombre.split(' ')[0] : '';
+  const recordado = env.standalone && S.datosNoPasaron && !S.nombre;
+  return `<header class="appbar"><div class="row"><img src="icons/icon-192.png" alt=""><div><b>${nombre ? 'Hola, ' + esc(nombre) : 'Hola'}</b><span>Familia de prueba · Vive Familia en la Empresa</span></div></div></header>
+    ${env.standalone ? '' : `<div class="banner">Estás viendo la app en el navegador, sin instalar. <a href="#" onclick="volverInstalar();return false">Instalar</a></div>`}
+    <main class="view">
+      ${recordado ? `<div class="alert"><h3>La app no recordó tu nombre</h3><div class="small">Lo que escribiste en el navegador no pasó a la app instalada. En la app real, esto obliga a entrar de nuevo. Escríbelo otra vez:</div>
+        <input type="text" style="margin-top:8px" placeholder="Tu nombre" onchange="S.nombre=this.value.trim();save();render()"></div>` : ''}
+      ${tabView()}
+      <div class="foot">Esto es una prueba, no la app final · Desarrollado por Campiño Tech</div>
+    </main>
+    <nav class="tabnav">${tabs.map(([k, t, i]) => `<button class="${tab === k ? 'on' : ''}" onclick="tab='${k}';render()">${I[i]}${t}</button>`).join('')}</nav>`;
+}
+
+function tabView() {
+  if (tab === 'inicio') return `
+    <div class="card reto"><span class="pill">Reto de la semana · Diálogo familiar</span>
+      <h2 style="margin-top:10px">La pregunta de la cena</h2>
+      <div class="small" style="opacity:.9">Cada uno cuenta algo bueno y algo difícil de su día. 10 a 15 minutos.</div>
+      <button class="btn" onclick="toast('En la app real, aquí empieza el reto.')">Hacer el reto</button>
+      <button class="btn ghost" onclick="toast('Sin problema: el reto te espera.')">Hoy no es buen momento</button></div>
+    <div class="card"><span class="pill g">Pregunta del día</span>
+      <h3 style="margin-top:8px">¿Hoy alguien de tu familia te escuchó con atención?</h3>
+      <div class="opts">${['Sí', 'Más o menos', 'No'].map((o) => `<button class="${S.pregunta === o ? 'on' : ''}" onclick="S.pregunta='${o}';save();render()">${o}</button>`).join('')}</div></div>
+    <div class="card"><h3>Prueba de notificaciones</h3><div class="small muted">Así llegarían los recordatorios si no usáramos WhatsApp.</div>
+      <button class="btn sec" onclick="irDiag()">Probar notificaciones</button></div>
+    <div class="card"><h3>Tu constancia este mes</h3><div class="small muted">3 retos hechos de 4. Sin rachas ni puntajes.</div></div>`;
+  if (tab === 'retos') return `<h1>Retos por valor</h1>
+    <div class="list">${[['Respeto', 'Semanas 1 a 6', '#0188C8'], ['Responsabilidad', 'Semanas 7 a 12', '#70B234'], ['Solidaridad', 'Semanas 13 a 18', '#00A0D1'], ['Amor', 'Semanas 19 a 24', '#0B1E73']]
+      .map(([v, s, c], i) => `<button onclick="toast('Contenido de ejemplo')"><span class="dot" style="background:${c}">${i + 1}</span><span class="tx"><b>${v}</b><span>${s}</span></span><span class="chev">›</span></button>`).join('')}</div>`;
+  if (tab === 'biblioteca') return `<h1>Biblioteca</h1>
+    <div class="list">${[['Video', 'Cómo escucharnos sin interrumpir', '3 min'], ['Mini podcast', 'Para escuchar en el bus', '6 min'], ['Lectura', 'Normas de casa que sí funcionan', '4 min']]
+      .map(([t, n, d]) => `<button onclick="toast('Contenido de ejemplo')"><span class="dot" style="background:var(--blue)">${t[0]}</span><span class="tx"><b>${n}</b><span>${t} · ${d}</span></span><span class="chev">›</span></button>`).join('')}</div>`;
+  if (tab === 'album') return `<h1>Álbum familiar</h1>
+    <div class="muted small">Un recuerdo por reto. Las fotos nunca salen de tu familia.</div>
+    <label class="btn" style="cursor:pointer">${ic('photo')} Agregar recuerdo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="foto(this)"></label>
+    <div class="tiny" style="margin-top:6px">Prueba la cámara: la foto solo se muestra aquí y se borra al cerrar.</div>
+    <div class="grid">${(window._fotos || []).map((u) => `<div><img src="${u}" alt=""></div>`).join('')}${['Reto 1', 'Reto 2', 'Reto 3'].map((t) => `<div>${t}</div>`).join('')}</div>`;
+  return `<h1>Más</h1>
+    <div class="list">
+      <button onclick="toast('Contenido de ejemplo')"><span class="dot" style="background:var(--green)">F</span><span class="tx"><b>Mi familia</b><span>Integrantes e invitaciones</span></span><span class="chev">›</span></button>
+      <button onclick="toast('Contenido de ejemplo')"><span class="dot" style="background:var(--cyan)">P</span><span class="tx"><b>Perfil y privacidad</b><span>Autorizaciones y texto grande</span></span><span class="chev">›</span></button>
+      <button onclick="toast('Contenido de ejemplo')"><span class="dot" style="background:var(--warn)">A</span><span class="tx"><b>Directorio de ayuda</b><span>Líneas de apoyo</span></span><span class="chev">›</span></button>
+      <button onclick="irDiag()"><span class="dot" style="background:var(--navy)">D</span><span class="tx"><b>Diagnóstico de la prueba</b><span>Revisa tu celular y envía tu resultado</span></span><span class="chev">›</span></button>
+    </div>`;
+}
+
+function foto(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  window._fotos = [URL.createObjectURL(f)].concat(window._fotos || []).slice(0, 6);
+  S.camaraOk = true; ev('foto'); save(); render();
+}
+
+/* ============ 3. Diagnóstico y resultado ============ */
+const R = {}; // resultados de las revisiones automáticas
+function fecha(t) { return t ? new Date(t).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : '—'; }
+
+function vDiag() {
+  const P = S.preguntas || {};
+  return `<div class="wrap">
+    <button class="btn ghost" style="width:auto;padding:4px 0" onclick="salirDiag()">‹ Volver</button>
+    <h1>Diagnóstico de la prueba</h1>
+    <div class="card" id="checks"><div class="muted small">Revisando…</div></div>
+    <div class="card"><h2>Notificaciones</h2>
+      <div class="small muted">En iPhone solo funcionan con la app instalada y abierta desde su ícono.</div>
+      <button class="btn sec" onclick="pedirNotif()">Activar notificaciones</button>
+      <button class="btn sec" onclick="probarNotif()">Enviar una notificación de prueba</button></div>
+    <div class="card"><h2>Tus respuestas</h2>
+      <h3>¿Qué tan fácil fue instalarla?</h3><div class="tiny">1 = muy difícil · 5 = muy fácil</div>
+      <div class="scale">${[1, 2, 3, 4, 5].map((n) => `<button class="${P.facil === n ? 'on' : ''}" onclick="resp('facil',${n})">${n}</button>`).join('')}</div>
+      <h3 style="margin-top:14px">¿Cuánto tiempo te tomó?</h3>
+      <div class="chips">${['Menos de 1 min', '1 a 3 min', 'Más de 3 min', 'No pude instalarla'].map((o) => `<button class="${P.tiempo === o ? 'on' : ''}" onclick="resp('tiempo','${o}')">${o}</button>`).join('')}</div>
+      <h3 style="margin-top:14px">¿Necesitaste ayuda?</h3>
+      <div class="chips">${['No', 'Leí las instrucciones', 'Me ayudó otra persona'].map((o) => `<button class="${P.ayuda === o ? 'on' : ''}" onclick="resp('ayuda','${o}')">${o}</button>`).join('')}</div>
+      <h3 style="margin-top:14px">¿En qué paso te enredaste o qué te pareció raro?</h3>
+      <textarea placeholder="Escribe aquí (opcional)" oninput="S.preguntas=Object.assign(S.preguntas||{},{comentario:this.value});save()">${esc(P.comentario || '')}</textarea>
+      <button class="btn green" onclick="enviarWA()">Enviar mi resultado por WhatsApp</button>
+      <button class="btn sec" onclick="copiar(reporte(),'Resultado copiado')">Copiar resultado</button>
+      <button class="btn ghost" onclick="if(confirmarBorrado())render()">Empezar la prueba de nuevo</button></div>
+    <div class="foot">Desarrollado por Campiño Tech</div></div>`;
+}
+function confirmarBorrado() { if (!window.confirm('¿Borrar los datos de esta prueba en este celular?')) return false; localStorage.removeItem(KEY); location.reload(); return false; }
+function resp(k, v) { S.preguntas = Object.assign(S.preguntas || {}, { [k]: v }); save(); render(); }
+
+async function revisar() {
+  R.modo = env.standalone ? 'Instalada (abierta desde el ícono)' : 'En el navegador';
+  R.sw = 'serviceWorker' in navigator ? (await navigator.serviceWorker.getRegistration() ? 'activo' : 'no activo') : 'no soportado';
+  try { R.offline = (await caches.match('./index.html')) ? 'sí' : 'no'; } catch (e) { R.offline = 'no'; }
+  R.notifSoporte = 'Notification' in window ? ('PushManager' in window ? 'sí' : 'parcial (sin push)') : 'no';
+  R.notifPermiso = 'Notification' in window ? ({ granted: 'concedido', denied: 'bloqueado', default: 'sin preguntar' }[Notification.permission]) : '—';
+  try { const e = await navigator.storage.estimate(); R.espacio = Math.round((e.quota || 0) / 1048576) + ' MB disponibles'; } catch (e) { R.espacio = 'no se pudo medir'; }
+  try { R.persistente = navigator.storage && navigator.storage.persisted ? ((await navigator.storage.persisted()) ? 'sí' : 'no') : 'no se puede saber'; } catch (e) { R.persistente = 'no se puede saber'; }
+  R.pantalla = `${screen.width}×${screen.height} · ${window.innerWidth}×${window.innerHeight} visibles`;
+  R.memoria = env.standalone ? (S.datosNoPasaron ? 'no (empezó de cero)' : 'sí') : 'se mide al abrir la app instalada';
+  const items = [
+    [env.inApp ? 'bad' : 'ok', 'Celular y navegador', `${env.os} · ${env.browser}${env.inApp ? ' dentro de ' + env.inApp : ''}`],
+    [env.standalone ? 'ok' : 'w', 'Cómo está abierta', R.modo],
+    [S.instaladaEn || env.standalone ? 'ok' : 'w', 'Instalación', S.instaladaEn ? 'Instalada el ' + fecha(S.instaladaEn) : env.standalone ? 'Instalada (abierta ' + (S.aperturasApp || 1) + ' veces)' : 'Todavía no' + (S.respuestaBoton ? ' · el botón de instalar: ' + S.respuestaBoton : '')],
+    [env.standalone ? (S.datosNoPasaron ? 'w' : 'ok') : '', 'La app recordó lo escrito en el navegador', R.memoria],
+    [R.offline === 'sí' ? 'ok' : 'w', 'Abre sin conexión', R.offline === 'sí' ? 'Sí. Prueba: activa el modo avión y ábrela.' : 'Aún no (recarga una vez con conexión)'],
+    [R.notifSoporte === 'sí' ? 'ok' : env.iOS && !env.standalone ? 'w' : 'bad', 'Notificaciones disponibles', R.notifSoporte + (env.iOS && !env.standalone ? ' · en iPhone requiere instalar' : '')],
+    [R.notifPermiso === 'concedido' ? 'ok' : R.notifPermiso === 'bloqueado' ? 'bad' : 'w', 'Permiso de notificaciones', R.notifPermiso + (S.notifEnviada ? ' · prueba enviada' : '') + (S.notifAbierta ? ' · abierta desde la notificación' : '')],
+    [S.camaraOk ? 'ok' : '', 'Cámara para el álbum', S.camaraOk ? 'Funcionó' : 'Pruébala en Álbum › Agregar recuerdo'],
+    ['', 'Almacenamiento', R.espacio + ' · protegido contra borrado: ' + R.persistente],
+    ['', 'Pantalla', R.pantalla]
+  ];
+  const el = document.getElementById('checks');
+  if (el) el.innerHTML = items.map(([c, b, s]) => `<div class="chk"><i class="${c}"></i><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`).join('');
+}
+
+async function pedirNotif() {
+  if (!('Notification' in window)) { toast(env.iOS && !env.standalone ? 'En iPhone, primero instala la app.' : 'Este navegador no muestra notificaciones.'); ev('notif-no-soportada'); return; }
+  const r = await Notification.requestPermission(); ev('permiso-notif', { r }); save();
+  toast(r === 'granted' ? 'Notificaciones activadas' : r === 'denied' ? 'Quedaron bloqueadas' : 'No se activaron'); revisar();
+}
+async function probarNotif() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') { await pedirNotif(); if (!('Notification' in window) || Notification.permission !== 'granted') return; }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification('Vive Familia', { body: (S.nombre ? S.nombre.split(' ')[0] + ', ' : '') + 'tu reto de esta semana te espera: La pregunta de la cena.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'prueba' });
+    S.notifEnviada = now(); ev('notif-enviada'); save(); toast('Enviada. Revisa la parte de arriba de tu pantalla.'); revisar();
+  } catch (e) { ev('notif-error', { m: String(e) }); toast('No se pudo mostrar la notificación.'); }
+}
+
+function reporte() {
+  const P = S.preguntas || {};
+  return [
+    'Prueba de instalación · Vive Familia',
+    'Nombre: ' + (S.nombre || '(sin nombre)'),
+    'Celular: ' + env.os + ' · ' + env.browser + (env.inApp ? ' (dentro de ' + env.inApp + ')' : ''),
+    'Abierta: ' + (env.standalone ? 'instalada' : 'en el navegador'),
+    'Instalación: ' + (S.instaladaEn ? 'sí, ' + fecha(S.instaladaEn) : env.standalone ? 'sí' : 'no') + (S.ofrecioBoton ? ' · ofreció botón: sí' : '') + (S.respuestaBoton ? ' (' + S.respuestaBoton + ')' : ''),
+    'Recordó lo escrito en el navegador: ' + (R.memoria || '—'),
+    'Abre sin conexión: ' + (R.offline || '—'),
+    'Notificaciones: ' + (R.notifSoporte || '—') + ' · permiso ' + (R.notifPermiso || '—') + (S.notifEnviada ? ' · prueba enviada' : '') + (S.notifAbierta ? ' · abierta' : ''),
+    'Cámara: ' + (S.camaraOk ? 'funcionó' : 'sin probar'),
+    'Pantalla: ' + (R.pantalla || '—'),
+    'Facilidad (1-5): ' + (P.facil || '—'),
+    'Tiempo: ' + (P.tiempo || '—'),
+    'Ayuda: ' + (P.ayuda || '—'),
+    'Comentario: ' + (P.comentario || '—'),
+    'Primera visita: ' + fecha(S.primeraVisita) + ' · primera apertura instalada: ' + fecha(S.primeraAperturaApp)
+  ].join('\n');
+}
+async function enviarWA() { await revisar(); ev('envio-wa'); window.location.href = 'https://wa.me/?text=' + encodeURIComponent(reporte()); }
+
+render();
+</script>
+</body>
+</html>

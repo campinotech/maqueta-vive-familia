@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Vive Familia en la Empresa (prueba)",
+  "short_name": "Vive Familia",
+  "description": "Prueba de instalación de la app de Vive Familia en la Empresa.",
+  "lang": "es-CO",
+  "start_url": "./?origen=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1E73",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
